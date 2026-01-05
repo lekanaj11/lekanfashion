@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lekan Fashion & Wears</title>
+  <style>
+    :root {
+      --bg: #f5f3ee;
+      --text: #1c1f2a;
+      --accent: #c9a24d;
+      --card: #ffffff;
+      --button-bg: #1c1f2a;
+      --button-text: #ffffff;
+      --shadow: rgba(0,0,0,0.12); 
+      --shadow-hover: rgba(0,0,0,0.25);
+      --glow: rgba(201, 162, 77, 0.3);
+    }
+    body.dark {
+      --bg: #0f1320;
+      --text: #f5f3ee;
+      --card: #1c1f2a;
+      --button-bg: #c9a24d;
+      --button-text: #0f1320;
+      --shadow: rgba(0,0,0,0.3);
+      --shadow-hover: rgba(0,0,0,0.5);
+      --glow: rgba(201, 162, 77, 0.5);
+    }
+    * { 
+      box-sizing: border-box; 
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+      transition: background 0.5s ease, color 0.5s ease;
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+    @keyframes glow {
+      0%, 100% { box-shadow: 0 0 0 0 var(--accent); }
+      50% { box-shadow: 0 0 20px 8px var(--accent); }
+    }
+    header {
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(0,0,0,0.1);
+      background: var(--bg);
+      position: relative;
+      z-index: 100;
+      animation: fadeInUp 0.8s ease-out;
+      transition: all 0.3s ease;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      position: relative;
+      animation: pulse 3s infinite ease-in-out;
+    }
+    .logo h1 {
+      margin: 0;
+      font-size: 28px;
+      letter-spacing: 2px;
+      font-family: 'Times New Roman', serif;
+      color: var(--accent);
+      position: relative;
+      transition: color 0.3s ease;
+    }
+    .logo h1::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--accent);
+      transition: width 0.3s ease;
+    }
+    .logo:hover h1::after { width: 100%; }
+    .logo small {
+      display: block;
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--text);
+      opacity: 0.8;
+      transition: opacity 0.3s ease;
+    }
+    .logo:hover small { opacity: 1; }
+    .crown {
+      font-size: 34px;
+      color: var(--accent);
+      animation: float 4s infinite ease-in-out;
+      transition: color 0.3s ease;
+    }
+    .logo:hover .crown {
+      color: var(--accent);
+      filter: drop-shadow(0 0 5px var(--accent));
+    }
+    .search-container {
+      display: flex;
+      gap: 10px;
+      width: 100%;
+      max-width: 600px;
+      margin-left: auto;
+    }
+    .search-bar {
+      flex: 1;
+      padding: 12px 20px;
+      border: 2px solid var(--text);
+      border-radius: 30px;
+      font-size: 16px;
+      background: var(--card);
+      color: var(--text);
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .search-bar:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--glow);
+    }
+    .search-btn {
+      padding: 12px 25px;
+      background: var(--accent);
+      color: #000;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .search-btn:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 4px 15px var(--glow);
+      animation: glow 1.5s infinite;
+    }
+    nav {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-left: 20px;
+    }
+    nav button {
+      padding: 8px 16px;
+      border: none;
+      background: var(--button-bg);
+      color: var(--button-text);
+      cursor: pointer;
+      border-radius: 20px;
+      transition: all 0.3s ease;
+      font-weight: 500;
+      position: relative;
+      overflow: hidden;
+      white-space: nowrap;
+      font-size: 14px;
+    }
+    nav button:hover {
+      transform: translateY(-2px) scale(1.05);
+      box-shadow: 0 4px 12px var(--shadow-hover);
+      color: var(--text);
+      background: var(--accent);
+    }
+    .toggle {
+      background: var(--accent);
+      color: #000;
+    }
+    .toggle:hover {
+      background: var(--button-bg);
+      color: var(--button-text);
+    }
+    .hero {
+      padding: 70px 40px;
+      background: linear-gradient(135deg, #1c1f2a, #0f1320);
+      color: #f5f3ee;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.5s ease;
+    }
+    .hero h2 {
+      font-size: 42px;
+      max-width: 650px;
+      line-height: 1.3;
+      position: relative;
+      animation: fadeInUp 1s ease-out 0.2s both;
+      transition: color 0.3s ease;
+    }
+    .hero h2 span {
+      color: var(--accent);
+      position: relative;
+      transition: color 0.3s ease;
+    }
+    .hero h2 span::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform 0.8s ease;
+    }
+    .hero:hover h2 span::after { transform: scaleX(1); }
+    .categories {
+      padding: 40px;
+      text-align: center;
+      transition: background 0.5s ease;
+    }
+    .categories h3 {
+      font-size: 28px;
+      margin-bottom: 30px;
+      color: var(--accent);
+      position: relative;
+      transition: color 0.3s ease;
+    }
+    .categories h3::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 50px;
+      height: 3px;
+      background: var(--accent);
+      transition: width 0.3s ease;
+    }
+    .categories h3:hover::after { width: 100px; }
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 20px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .category-item {
+      background: var(--card);
+      padding: 20px 10px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 12px var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+    .category-item:hover {
+      transform: translateY(-5px) scale(1.03);
+      box-shadow: 0 8px 20px var(--shadow-hover);
+      background: var(--accent);
+      color: #000;
+      z-index: 10;
+    }
+    .category-item:hover h4 { color: #000; transform: scale(1.1); }
+    .category-item h4 {
+      margin: 10px 0 0;
+      font-size: 14px;
+      color: var(--text);
+      transition: color 0.3s ease, transform 0.3s ease;
+    }
+    .products-header {
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--shadow);
+      transition: border-color 0.3s ease;
+    }
+    .products-title {
+      font-size: 24px;
+      color: var(--accent);
+      position: relative;
+      transition: color 0.3s ease;
+    }
+    .products-title::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--accent);
+      transition: width 0.3s ease;
+    }
+    .products-title:hover::after { width: 100%; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+      padding: 40px;
+      transition: padding 0.3s ease;
+    }
+    .card {
+      background: var(--card);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 12px 25px var(--shadow);
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      cursor: pointer;
+      opacity: 0;
+      animation: fadeInUp 0.6s ease-out forwards;
+      position: relative;
+    }
+    .card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+      background: #f0f0f0;
+    }
+    .card:hover img { transform: scale(1.05); }
+    .info { padding: 15px; transition: padding 0.3s ease; }
+    .card h3 {
+      margin: 0 0 6px;
+      font-size: 16px;
+      transition: color 0.3s ease, transform 0.3s ease;
+      position: relative;
+    }
+    .card:hover h3 { color: var(--accent); transform: translateX(5px); }
+    .price {
+      color: var(--accent);
+      font-weight: bold;
+      font-size: 18px;
+      position: relative;
+      transition: color 0.3s ease, transform 0.3s ease;
+    }
+    .card:hover .price {
+      color: var(--accent);
+      transform: scale(1.1);
+      text-shadow: 0 0 5px var(--accent);
+    }
+    .shipping {
+      background: linear-gradient(135deg, #1c1f2a, #0f1320);
+      color: #f5f3ee;
+      padding: 60px 40px;
+      text-align: center;
+      transition: background 0.5s ease;
+    }
+    .shipping h3 {
+      font-size: 28px;
+      margin-bottom: 30px;
+      color: var(--accent);
+      position: relative;
+      transition: color 0.3s ease;
+    }
+    .shipping h3::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 50px;
+      height: 3px;
+      background: var(--accent);
+      transition: width 0.3s ease;
+    }
+    .shipping h3:hover::after { width: 100px; }
+    .shipping-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 30px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .shipping-item {
+      padding: 20px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 12px;
+      backdrop-filter: blur(10px);
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .shipping-item:hover {
+      transform: translateY(-5px) scale(1.05);
+      box-shadow: 0 8px 20px var(--glow);
+      background: rgba(201, 162, 77, 0.1);
+    }
+    .shipping-item h4 {
+      font-size: 18px;
+      margin-bottom: 10px;
+      color: var(--accent);
+      transition: color 0.3s ease, transform 0.3s ease;
+    }
+    .shipping-item:hover h4 { color: var(--accent); transform: scale(1.1); }
+    #productDetail {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.85);
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+      backdrop-filter: blur(10px);
+      transition: background 0.5s ease;
+    }
+    #productDetail.show { display: flex; animation: fadeIn 0.3s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    #productDetailContent {
+      background: var(--card);
+      padding: 30px;
+      border-radius: 14px;
+      max-width: 700px;
+      width: 90%;
+      text-align: center;
+      position: relative;
+      transform: scale(0.9);
+      opacity: 0;
+      animation: modalAppear 0.4s ease-out 0.1s forwards;
+      box-shadow: 0 20px 40px var(--shadow-hover);
+      transition: all 0.3s ease;
+    }
+    @keyframes modalAppear {
+      to { transform: scale(1); opacity: 1; }
+    }
+    #closeDetail {
+      position: absolute;
+      top: 15px;
+      right: 20px;
+      cursor: pointer;
+      font-size: 26px;
+      font-weight: bold;
+      color: var(--text);
+      transition: all 0.3s ease;
+      width: 30px;
+      height: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: rgba(0,0,0,0.1);
+    }
+    #closeDetail:hover {
+      transform: rotate(90deg) scale(1.2);
+      background: var(--accent);
+      color: #000;
+      box-shadow: 0 0 10px var(--glow);
+    }
+    #productDetailContent h2 {
+      margin: 10px 0;
+      font-size: 24px;
+      color: var(--text);
+      transition: color 0.3s ease;
+      position: relative;
+    }
+    #productDetailContent h2::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 50px;
+      height: 2px;
+      background: var(--accent);
+      transition: width 0.3s ease;
+    }
+    #productDetailContent h2:hover::after { width: 100px; }
+    #productDetailContent h3 {
+      font-size: 22px;
+      color: var(--accent);
+      margin: 5px 0 20px;
+      transition: color 0.3s ease, transform 0.3s ease;
+    }
+    #productDetailContent h3:hover {
+      color: var(--accent);
+      transform: scale(1.1);
+      text-shadow: 0 0 5px var(--accent);
+    }
+    #productDetailContent button {
+      padding: 14px 30px;
+      margin-top: 15px;
+      background: var(--accent);
+      color: #000;
+      border: none;
+      cursor: pointer;
+      border-radius: 30px;
+      font-weight: bold;
+      transition: all 0.3s ease;
+      font-size: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+    #productDetailContent button:hover {
+      transform: translateY(-2px) scale(1.05);
+      box-shadow: 0 6px 20px var(--glow);
+      animation: glow 1.5s infinite;
+    }
+    footer {
+      padding: 40px;
+      background: #1c1f2a;
+      color: #f5f3ee;
+      text-align: center;
+      transition: background 0.5s ease;
+      animation: fadeInUp 0.8s ease-out 0.8s both;
+    }
+    footer p { margin: 10px 0; transition: color 0.3s ease; }
+    footer p:hover { color: var(--accent); transform: scale(1.05); }
+    nav button.active {
+      background: var(--accent);
+      color: #000;
+      box-shadow: 0 0 15px var(--glow);
+      transform: scale(1.05);
+    }
+    @media (max-width: 768px) {
+      header {
+        padding: 15px 20px;
+        flex-direction: column;
+        gap: 15px;
+      }
+      .search-container {
+        flex-direction: column;
+        max-width: 100%;
+      }
+      .search-bar { width: 100%; }
+      .hero { padding: 40px 20px; }
+      .hero h2 { font-size: 24px; }
+      .grid, .categories, .shipping { padding: 20px; }
+      nav button { padding: 6px 10px; font-size: 12px; }
+      .category-grid { grid-template-columns: repeat(2, 1fr); }
+      .products-title { font-size: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <span class="crown">♛</span>
+      <div>
+        <h1>Lekan</h1>
+        <small>Fashion & Wears</small>
+      </div>
+    </div>
+    <div class="search-container">
+      <input type="text" class="search-bar" id="searchInput" placeholder="Search for products...">
+      <button class="search-btn" onclick="searchProducts()">Search</button>
+    </div>
+    <nav>
+      <button onclick="filter('all')" class="active">All</button>
+      <button class="toggle" onclick="toggleDark()">Dark Mode</button>
+    </nav>
+  </header>
+  <section class="hero">
+    <h2>
+      <span>Italian • Nigerian • American Fashion</span><br>
+      Luxury clothing & accessories for modern men and women.
+    </h2>
+  </section>
+  <section class="categories">
+    <h3>Shop by Category</h3>
+    <div class="category-grid">
+      <div class="category-item" onclick="filter('men')">
+        <div style="font-size: 24px;">👔</div>
+        <h4>Men's Fashion</h4>
+      </div>
+      <div class="category-item" onclick="filter('women')">
+        <div style="font-size: 24px;">👗</div>
+        <h4>Women's Fashion</h4>
+      </div>
+      <div class="category-item" onclick="filter('shoes')">
+        <div style="font-size: 24px;">👠</div>
+        <h4>Footwear</h4>
+      </div>
+      <div class="category-item" onclick="filter('bags')">
+        <div style="font-size: 24px;">👜</div>
+        <h4>Handbags</h4>
+      </div>
+      <div class="category-item" onclick="filter('watches')">
+        <div style="font-size: 24px;">⌚</div>
+        <h4>Watches</h4>
+      </div>
+      </div>
+    </div>
+  </section>
+  <section class="products-header">
+    <h2 class="products-title">Our Luxury Collection</h2>
+  </section>
+  <section class="grid" id="products">
+    <!-- Men -->
+    <div class="card men" onclick="openDetail('Italian Wool Suit','₦350,000')">
+      <img src="new/italian wool suit.jpg" alt="Italian Wool Suit" onerror="this.src='https://placehold.co/600x400/e0e0e0/999999?text=Image+Not+Found';">
+      <div class="info">
+        <h3>Italian Wool Suit</h3>
+        <div class="price">₦350,000</div>
+      </div>
+    </div>
+    <div class="card men" onclick="openDetail('Cashmere Overcoat','₦280,000')">
+      <img src="new/Cashmere Overcoat.jpg" alt="Cashmere Overcoat" onerror="this.src='https://placehold.co/600x400/e0e0e0/999999?text=Image+Not+Found';">
+      <div class="info">
+        <h3>Cashmere Overcoat</h3>
+        <div class="price">₦280,000</div>
+      </div>
+    </div>
+    <div class="card men" onclick="openDetail('Silk Dress Shirt','₦95,000')">
+      <img src="new/Silk Dress Shirt.jpg" alt="Silk Dress Shirt" onerror="this.src='https://placehold.co/600x400/e0e0e0/999999?text=Image+Not+Found';">
+      <div class="info">
+        <h3>Silk Dress Shirt</h3>
+        <div class="price">₦95,000</div>
+      </div>
+    </div>
+    <div class="card men" onclick="openDetail('Leather Belt Set','₦30,000')">
+      <img src="new/Leather Belt Set.jpg" alt="Leather Belt Set" onerror="this.src='https://placehold.co/600x400/e0e0e0/999999?text=Image+Not+Found';">
+      <div class="info">
+        <h3>Leather Belt Set</h3>
+        <div class="price">₦30,000</div>
+      </div>
+    </div>
+    <!-- Women -->
+    <div class="card women" onclick="openDetail('Evening Gown','₦220,000')">
+      <img src="new/Evening Gown.jpg" alt="Evening Gown" onerror="this.src='https://placehold.co/600x400/e0e0e0/999999?text=Image+Not+Found';">
+      <div class="info">
+        <h3>Evening Gown</h3>
+        <div class="price">₦220,000</div>
+      </div>
+    </div>
+    <div class="card women" onclick="openDetail('Silk Cocktail Dress','₦195,000')">
+      <img src="new/Silk Cocktail Dress.jpg" alt="Silk Cocktail Dress" onerror="this.src='https://placehold.co/600x400/e0e0e0/999999?text=Image+Not+Found';">
+      <div class="info">
+        <h3>Silk Cocktail Dress</h3>
+        <div class="price">₦195,000</div>
+      </div>
+    </div>
+    <div class="card women" onclick="openDetail('Luxury Tote Bag','₦175,000')">
+      <img src="new/Luxury Tote Bag.jpg" alt="Luxury Tote Bag" onerror="this.src='https://placehold.co/600x400/e0e0e0/999999?text=Image+Not+Found';">
+      <div class="info">
+        <h3>Luxury Tote Bag</h3>
+        <div class="price">₦175,000</div>
+      </div>
+    </div>
+    <div class="card women" onclick="openDetail('Designer Handbag','₦240,000')">
+      <img src="new/Designer Handbag.jpg" alt="Designer Handbag" onerror="this.src='https://placehold.co/600x400/e0e0e0/999999?text=Image+Not+Found';">
+      <div class="info">
+        <h3>Designer Handbag</h3>
+        <div class="price">₦240,000</div>
+      </div>
+    </div>
+    <!-- Shoes -->
+    <div class="card shoes" onclick="openDetail('Italian Loafers','₦120,000')">
+      <img src="new/Italian Loafers.jpg" alt="Italian Loafers" onerror="this.src='https://placehold.co/600x400/e0e0e0/999999?text=Image+Not+Found';">
+      <div class="info">
+        <h3>Italian Loafers</h3>
+        <div class="price">₦120,000</div>
+      </div>
+    </div>
+    <div class="card shoes" onclick="openDetail('Leather Oxford Shoes','₦145,000')">
+      <img src="new/Leather Oxford Shoes.jpg" alt="Leather Oxford Shoes" onerror="this.src='https://placehold.co/600x400/e0e0e0/999999?text=Image+Not+Found';">
+      <div class="info">
+        <h3>Leather Oxford Shoes</h3>
+        <div class="price">₦145,000</div>
+      </div>
+    </div>
+    <div class="card shoes" onclick="openDetail('Designer Heels','₦98,000')">
+      <img src="new/Designer Heels.jpg" alt="Designer Heels" onerror="this.src='https://placehold.co/600x400/e0e0e0/999999?text=Image+Not+Found';">
+      <div class="info">
+        <h3>Designer Heels</h3>
+        <div class="price">₦98,000</div>
+      </div>
+    </div>
+    <div class="card shoes" onclick="openDetail('Luxe Sneakers','₦85,000')">
+      <img src="new/Luxe Sneakers.jpg" alt="Luxe Sneakers" onerror="this.src='https://placehold.co/600x400/e0e0e0/999999?text=Image+Not+Found';">
+      <div class="info">
+        <h3>Luxe Sneakers</h3>
+        <div class="price">₦85,000</div>
+      </div>
+    </div>
+    <!-- Bags -->
+    <div class="card bags" onclick="openDetail('Leather Crossbody','₦165,000')">
+      <img src="new/Leather Crossbody.jpg" alt="Leather Crossbody" onerror="this.src='https://placehold.co/600x400/e0e0e0/999999?text=Image+Not+Found';">
+      <div class="info">
+        <h3>Leather Crossbody</h3>
+        <div class="price">₦165,000</div>
+      </div>
+    </div>
+    <div class="card bags" onclick="openDetail('Weekend Duffel','₦210,000')">
+      <img src="new/Weekend Duffel.jpg" alt="Weekend Duffel" onerror="this.src='https://placehold.co/600x400/e0e0e0/999999?text=Image+Not+Found';">
+      <div class="info">
+        <h3>Weekend Duffel</h3>
+        <div class="price">₦210,000</div>
+      </div>
+    </div>
+    <div class="card bags" onclick="openDetail('Clutch Purse','₦135,000')">
+      <img src="new/Clutch Purse.jpg" alt="Clutch Purse" onerror="this.src='https://placehold.co/600x400/e0e0e0/999999?text=Image+Not+Found';">
+      <div class="info">
+        <h3>Clutch Purse</h3>
+        <div class="price">₦135,000</div>
+      </div>
+    </div>
+    <div class="card bags" onclick="openDetail('Backpack Luxe','₦185,000')">
+      <img src="new/Backpack Luxe.jpg" alt="Backpack Luxe" onerror="this.src='https://placehold.co/600x400/e0e0e0/999999?text=Image+Not+Found';">
+      <div class="info">
+        <h3>Backpack Luxe</h3>
+        <div class="price">₦185,000</div>
+      </div>
+    </div>
+    <!-- Watches -->
+    <div class="card watches" onclick="openDetail('Chronograph Watch','₦195,000')">
+      <img src="new/Chronograph Watch.jpg" alt="Chronograph Watch" onerror="this.src='https://placehold.co/600x400/e0e0e0/999999?text=Image+Not+Found';">
+      <div class="info">
+        <h3>Chronograph Watch</h3>
+        <div class="price">₦195,000</div>
+      </div>
+    </div>
+    <div class="card watches" onclick="openDetail('Minimalist Watch','₦92,000')">
+      <img src="new/Minimalist Watch.jpg" alt="Minimalist Watch" onerror="this.src='https://placehold.co/600x400/e0e0e0/999999?text=Image+Not+Found';">
+      <div class="info">
+        <h3>Minimalist Watch</h3>
+        <div class="price">₦92,000</div>
+      </div>
+    </div>
+    <div class="card watches" onclick="openDetail('Gold Plated Watch','₦225,000')">
+      <img src="new/Gold Plated Watch.jpg" alt="Gold Plated Watch" onerror="this.src='https://placehold.co/600x400/e0e0e0/999999?text=Image+Not+Found';">
+      <div class="info">
+        <h3>Gold Plated Watch</h3>
+        <div class="price">₦225,000</div>
+      </div>
+    </div>
+    <div class="card watches" onclick="openDetail('Smart Luxury Watch','₦110,000')">
+      <img src="new/Smart Luxury Watch.jpg" alt="Smart Luxury Watch" onerror="this.src='https://placehold.co/600x400/e0e0e0/999999?text=Image+Not+Found';">
+      <div class="info">
+        <h3>Smart Luxury Watch</h3>
+        <div class="price">₦110,000</div>
+      </div>
+    </div>
+  </section>
+  <section class="shipping">
+    <h3>Worldwide Shipping & Returns</h3>
+    <div class="shipping-grid">
+      <div class="shipping-item">
+        <h4>✈️ Free Shipping</h4>
+        <p>On orders over ₦100,000</p>
+      </div>
+      <div class="shipping-item">
+        <h4>🔄 Easy Returns</h4>
+        <p>30-day return policy</p>
+      </div>
+      <div class="shipping-item">
+        <h4>🔒 Secure Payment</h4>
+        <p>Multiple payment options</p>
+      </div>
+      <div class="shipping-item">
+        <h4>🌍 Global Delivery</h4>
+        <p>Ships worldwide</p>
+      </div>
+    </div>
+  </section>
+  <div id="productDetail">
+    <div id="productDetailContent">
+      <span id="closeDetail" onclick="closeDetail()">&times;</span>
+      <h2 id="detailName"></h2>
+      <h3 id="detailPrice"></h3>
+      <button>Buy Now</button>
+    </div>
+  </div>
+  <footer>
+    <p>📞 +234 806 317 8881, +234 915 580 8462 | 📧 support@lekanfashion.com</p>
+    <p>📍 Ibadan, Nigeria</p>
+  </footer>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Animate product cards on load
+      const cards = document.querySelectorAll('.card');
+      cards.forEach((card, index) => {
+        card.style.animationDelay = `${index * 0.05}s`;
+      });
+    });
+    
+    function toggleDark() {
+      document.body.classList.toggle('dark');
+    }
+    
+    function filter(type) {
+      document.querySelectorAll('nav button').forEach(btn => {
+        btn.classList.remove('active');
+      });
+      event.target.classList.add('active');
+      document.querySelectorAll('.card').forEach(card => {
+        card.style.display = (type === 'all' || card.classList.contains(type)) ? 'block' : 'none';
+      });
+    }
+    
+    function searchProducts() {
+      const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+      if (!searchTerm.trim()) {
+        filter('all');
+        return;
+      }
+      document.querySelectorAll('.card').forEach(card => {
+        const productName = card.querySelector('h3').textContent.toLowerCase();
+        card.style.display = productName.includes(searchTerm) ? 'block' : 'none';
+      });
+    }
+    
+    document.getElementById('searchInput').addEventListener('keypress', e => {
+      if (e.key === 'Enter') searchProducts();
+    });
+    
+    function openDetail(name, price) {
+      document.getElementById('detailName').innerText = name;
+      document.getElementById('detailPrice').innerText = price;
+      document.getElementById('productDetail').classList.add('show');
+      document.body.style.overflow = 'hidden';
+    }
+    
+    function closeDetail() {
+      document.getElementById('productDetail').classList.remove('show');
+      document.body.style.overflow = '';
+    }
+    
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeDetail();
+    });
+    
+    document.getElementById('productDetail').addEventListener('click', e => {
+      if (e.target === document.getElementById('productDetail')) closeDetail();
+    });
+  </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
